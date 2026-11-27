@@ -1,0 +1,462 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\interior}{int}
+\DeclareMathOperator{\relint}{relint}
+\DeclareMathOperator{\bd}{bd}
+\setlength{\emergencystretch}{2.5em}
+
+\begin{document}
+
+\title[The upper boundary of the Schneider region]{The upper boundary of the two-set Schneider region}
+\author{Yitzchak Shmalo}
+\date{27 November 2026}
+\hypersetup{pdftitle={The upper boundary of the two-set Schneider region},pdfauthor={Yitzchak Shmalo}}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yspennstate@gmail.com}
+\subjclass[2020]{52A40, 52A20}
+\keywords{Minkowski sum, Schneider non-convexity index, Schneider region, simplex}
+
+\begin{abstract}
+The Schneider non-convexity index $c$ of a Minkowski sum of two compact sets in $\mathbb{R}^n$ is at most the larger of
+their indices. For prescribed indices $a,b\in[0,n]$ we show that this bound is the supremum of $c(A+B)$, and that it is
+attained exactly when $\min(a,b)=0$ or $\max(a,b)\le n-1$. The upper boundary of the two-set Schneider region of Meyer
+is therefore present up to the level $n-1$ and missing above it, except where one index vanishes. The strict inequality
+comes from a statement about single sets: if one of $A,B$ has index larger than $n-1$ and neither is a point, then the
+index of $A+B$ is smaller than the larger of the two indices. When both convex hulls have interior, $c(A+B)$ equals the larger index exactly when the
+indices of the faces of $A+B$ come arbitrarily close to it. We also compute the index of the vertex set of a simplex plus
+a compact convex set above the level $n-1$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+For a compact set $A\subset\mathbb{R}^n$, Schneider~\cite{Sch75} defined
+\[
+c(A)=\inf\{\lambda\ge0:\ A+\lambda\conv A\ \text{is convex}\},
+\]
+and proved $c(A)\le n$, with equality exactly when $A$ consists of $n+1$ affinely independent points (see
+also~\cite[Theorem~2.10 and Section~2.3]{FMMZ}). Since $A+\lambda\conv A\subset(1+\lambda)\conv A$, with equality when
+the left side is convex, $c(A)$ is the least $\lambda$ with $A+\lambda\conv A=(1+\lambda)\conv A$; the infimum is
+attained. The index is invariant under affine bijections and vanishes exactly on convex sets. Fradelizi, Madiman,
+Marsiglietti and Zvavitch~\cite[Theorem~5.1]{FMMZ} proved $c(A+B+C)\le\max\{c(A+B),c(B+C)\}$; with $B=\{0\}$,
+\begin{equation}\label{eq:max}
+c(A+B)\le\max\{c(A),c(B)\}.
+\end{equation}
+
+Meyer~\cite{Me24,Me25} introduced the Schneider region $S_n(m)$, the set of all functions $S\mapsto c(\sum_{i\in S}A_i)$
+on subsets of $[m]$, for $m$-tuples of nonempty compact sets in $\mathbb{R}^n$, and determined
+$S_1(2)$~\cite[Corollary~1.2]{Me25}; in particular, for compact $A,B\subset\mathbb{R}$ the equality
+$c(A+B)=\max\{c(A),c(B)\}$ occurs only when $c(A)=0$ or $c(B)=0$. More precisely, when neither set is a point and
+$\max\{c(A),c(B)\}>0$, the inequality is strict~\cite[Theorem~4.1]{Me24}; Proposition~\ref{prop:strict} below extends
+this to $n\ge2$ above the level $n-1$. For $n\ge2$ the region is not
+known~\cite[Section~4.1.3]{Me24}. Meyer showed that for $n\ge2$ and $(a,b)\in[0,1]^2$ every value in $[0,\max(a,b)]$
+is $c(A+B)$ for some pair with $c(A)=a$, $c(B)=b$~\cite[Proposition~4.1]{Me24}; the maximum comes from
+$A'\times\{0\}+\{0\}\times B'$. Our first result describes the whole upper boundary.
+
+\begin{theorem}\label{thm:main}
+Let $n\ge1$, $a,b\in[0,n]$ and $t=\max(a,b)$. Then
+\[
+\sup\{c(A+B):\ A,B\subset\mathbb{R}^n \text{ compact},\ c(A)=a,\ c(B)=b\}=t,
+\]
+and the supremum is attained if and only if $\min(a,b)=0$ or $t\le n-1$.
+\end{theorem}
+
+In the notation of~\cite{Me24}, the point $(0,a,b,\max(a,b))$ lies in $S_n(2)$ exactly when $\min(a,b)=0$ or
+$\max(a,b)\le n-1$, and it always lies in the closure of $S_n(2)$. For $n=1$ this is the upper boundary in Meyer's
+description of $S_1(2)$. Values of $c(A+B)$ below $\max(a,b)$ are not studied here. The strict half of
+Theorem~\ref{thm:main} comes from the following statement.
+
+\begin{proposition}\label{prop:strict}
+Let $A,B\subset\mathbb{R}^n$ be compact sets, neither of them a single point, with $t=\max\{c(A),c(B)\}>n-1$. Then
+$c(A+B)<t$.
+\end{proposition}
+
+When $B$ is a point, $c(A+B)=c(A)$, so the hypothesis cannot be dropped; nor can $t>n-1$, by Theorem~\ref{thm:main}.
+For a set $X$ and a unit vector $u$ write $F(X,u)=\{x\in X:\ u\cdot x=\max_{y\in X}u\cdot y\}$ for its face in
+direction $u$. The case of Proposition~\ref{prop:strict} in which both hulls have interior is a consequence of the next
+criterion.
+
+\begin{theorem}\label{thm:faces}
+Let $A,B\subset\mathbb{R}^n$ be compact sets whose convex hulls have nonempty interior, and let
+$t=\max\{c(A),c(B)\}$. Then $c(A+B)=t$ if and only if $\sup_{|u|=1}c(F(A+B,u))=t$.
+\end{theorem}
+
+For $n=2$ and $c(B)=0$ this is the case of the partition of $\{1,2\}$ into singletons in~\cite[Theorem~1.3]{ShEq}, and
+the proof follows the one given there~\cite[Lemma~5.1 and Proposition~5.2]{ShEq}. A face $F(A+B,u)$ in a direction $u$ lies in a hyperplane, so its index is at most
+$n-1$; this is where the level $n-1$ comes from. The realizations in Theorem~\ref{thm:main} use the sets $V+hT$, where $V$
+is the vertex set of a simplex $T$. For such sets the index can be computed exactly above the level $n-1$.
+
+\begin{theorem}\label{thm:simplex}
+Let $T\subset\mathbb{R}^n$ be an $n$-simplex with vertex set $V$, let $B\subset\mathbb{R}^n$ be a nonempty compact
+convex set, and let $s=s_T(B)$ be the least $s\ge0$ such that a translate of $sT$ contains $B$. Then
+\[
+\max\{n-1,\,c(V+B)\}=\max\Bigl\{n-1,\,\frac{n-s}{1+s}\Bigr\}.
+\]
+If for some facet of $T$ its outer normal $u$ satisfies that $F(B,u)$ is a single point, then
+$c(V+B)=\max\{n-1,(n-s)/(1+s)\}$.
+\end{theorem}
+
+The second statement applies to balls, to strictly convex bodies, to points and to every segment (the outer facet normals
+of $T$ span $\mathbb{R}^n$, so one of them is not orthogonal to the segment). For $n\ge2$ it can fail without the
+hypothesis: for $B=hT$ the faces of $B$ in the facet directions are facets, and $c(V+hT)=(n-h)_+/(1+h)$ is below $n-1$ for $h>1/n$
+(Lemma~\ref{lem:vertices}). In coordinates in which $T=\{x:\ x_i\ge0,\ \sum_ix_i\le1\}$,
+\begin{equation}\label{eq:sT}
+s_T(B)=\max_{b\in B}\sum_{i=1}^nb_i-\sum_{i=1}^n\min_{b\in B}b_i,
+\end{equation}
+since a translate $y+sT=\{x:\ x_i\ge y_i,\ \sum_i(x_i-y_i)\le s\}$ contains $B$ exactly when every $y_i\le\min_Bb_i$
+and $s\ge\max_B\sum_ib_i-\sum_iy_i$. For a Euclidean ball of radius $\rho$ this gives $s=(n+\sqrt n)\rho$, and in the plane
+the vertices of this triangle plus the segment $[0,\tfrac14]\times\{0\}$ have index $7/5$.
+
+For each section, the following table lists what it proves and what it uses.
+
+\begin{center}
+\begin{tabular}{@{}lp{0.42\textwidth}p{0.36\textwidth}@{}}
+\toprule
+Section & Proves & Uses \\
+\midrule
+\ref{sec:prelim} & Lemma~\ref{lem:basic} (facts on $c$), Lemma~\ref{lem:vertices} ($c(V+hT)$) & \cite{Sch75} \\
+\ref{sec:simplex} & Theorem~\ref{thm:simplex} & Lemmas~\ref{lem:basic}, \ref{lem:vertices}, \cite{Sch75} \\
+\ref{sec:faces} & Lemma~\ref{lem:interior}, Theorem~\ref{thm:faces} & Lemma~\ref{lem:basic}, \eqref{eq:max} \\
+\ref{sec:strict} & Proposition~\ref{prop:strict} & Lemma~\ref{lem:basic}, Theorem~\ref{thm:faces} and its proof \\
+\ref{sec:main} & Theorem~\ref{thm:main}, Corollaries~\ref{cor:m}, \ref{cor:full} & Lemmas~\ref{lem:basic},
+\ref{lem:vertices}, Proposition~\ref{prop:strict}, Theorem~\ref{thm:faces}, \eqref{eq:max} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Earlier notes on Meyer's questions treat sums on the line~\cite{ShLine}, finite convexification~\cite{ShExp} and equality in
+fractional subadditivity~\cite{ShEq}.
+
+\section{Preliminaries}\label{sec:prelim}
+
+For a compact set $S\subset\mathbb{R}^n$ and $0\le q\le1$ put $U_q(S)=(1-q)S+q\conv S$, and write $h_K(u)=\max_{k\in
+K}u\cdot k$ for the support function of a compact set $K$.
+
+\begin{lemma}\label{lem:basic}
+Let $S,A,B\subset\mathbb{R}^n$ be nonempty compact sets, $H=\conv S$, and $q\in[0,1)$, $\lambda=q/(1-q)$.
+\begin{enumerate}
+\item $U_q(S)=H$ if and only if $c(S)\le\lambda$, and $U_q(S)\subset U_{q'}(S)$ for $q\le q'$.
+\item $U_q(A+B)=U_q(A)+U_q(B)$.
+\item $F(S,u)=S\cap F(H,u)$, $\conv F(S,u)=F(H,u)$, $F(A+B,u)=F(A,u)+F(B,u)$ and $c(F(S,u))\le c(S)$.
+\item If $S_k\to S$ in the Hausdorff metric, then $c(S)\le\liminf_kc(S_k)$.
+\item $c(S)\le\dim H$; for an interval $I\subset\mathbb{R}$ of positive length, $c(S\times I)=c(S)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) $S+\lambda H=(1+\lambda)U_q(S)$ and $(1+\lambda)H=(1+\lambda)H$, so the first statement is the definition. Each
+$(1-q)s+qH=s+q(H-s)$ with $s\in H$ grows with $q$, since $H-s$ is convex and contains $0$. (2) $\conv(A+B)=\conv
+A+\conv B$. (3) The first two are standard, and the third follows since $u\cdot(a+b)$ is maximal exactly when both
+terms are. If $S+\lambda H=(1+\lambda)H$, take the points of both sides at which $u\cdot x$ is maximal: by the third
+identity applied to $S$ and $\lambda H$, this gives $F(S,u)+\lambda F(H,u)=(1+\lambda)F(H,u)$. (4) If
+$c(S_k)\le\lambda$ along a subsequence, then $S_k+\lambda\conv S_k=(1+\lambda)\conv S_k$; Minkowski sums and convex
+hulls are continuous in the Hausdorff metric, so $S+\lambda\conv S=(1+\lambda)\conv S$. (5) The first is Schneider's
+bound in the affine hull of $S$~\cite{Sch75}. For the second, $(S\times I)+\lambda\conv(S\times I)=(S+\lambda
+H)\times(1+\lambda)I$ and $(1+\lambda)\conv(S\times I)=(1+\lambda)H\times(1+\lambda)I$.
+\end{proof}
+
+Let $T$ be a $d$-simplex with vertices $v_0,\dots,v_d$ and $\mu\ge0$. Every point of $(1+\mu)T$ is $y=\sum_iy_iv_i$
+with $y_i\ge0$ and $\sum_iy_i=1+\mu$, and the $y_i$ are unique. A point $y$ lies in $v_i+\mu T$ exactly when $y_i\ge1$.
+
+\begin{lemma}\label{lem:vertices}
+Let $T$ be a $d$-simplex with vertex set $V$, $d\ge1$.
+\begin{enumerate}
+\item $(1+\mu)T\setminus(V+\mu T)$ is the set of $y$ with every $y_i<1$. For $d-1\le\mu<d$ it equals
+$g-(d-\mu)\relint T$ with $g=\sum_iv_i$, and it misses the relative boundary of $(1+\mu)T$; for $\mu\ge d$ it is
+empty.
+\item $c(V+hT)=(d-h)_+/(1+h)$ for $h\ge0$. In particular every $c\in[0,d]$ is the index of $V+hT$ with
+$h=(d-c)/(1+c)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) The first statement is the remark above. Write $z_i=1-y_i$. The conditions $y_i\ge0$, $\sum y_i=1+\mu$, $y_i<1$
+become $z_i>0$, $\sum z_i=d-\mu$ and $z_i\le1$, and the last follows from the first two when $d-\mu\le1$. So the set is
+$\{g-\sum z_iv_i:\ z_i>0,\ \sum z_i=d-\mu\}=g-(d-\mu)\relint T$, empty when $\mu\ge d$. A point of the relative
+boundary has some $y_j=0$, so $z_j=1\ge d-\mu=\sum_iz_i$, which is impossible when every $z_i$ is positive and
+$d\ge1$. (2) The hull of $V+hT$ is $(1+h)T$, and $(V+hT)+\lambda(1+h)T=V+\mu T$ with $\mu=h+\lambda(1+h)$, while
+$(1+\lambda)(1+h)T=(1+\mu)T$. By (1) these agree exactly when $\mu\ge d$, that is $\lambda\ge(d-h)/(1+h)$.
+\end{proof}
+
+\section{Vertices of a simplex plus a convex set}\label{sec:simplex}
+
+\begin{proof}[Proof of Theorem~\ref{thm:simplex}]
+The hull of $V+B$ is $T+B$. Let $n-1\le\lambda<n$. Then
+\[
+(V+B)+\lambda(T+B)=(V+\lambda T)+(1+\lambda)B,\qquad(1+\lambda)(T+B)=(1+\lambda)T+(1+\lambda)B,
+\]
+since $B$ is convex. Let $O=(1+\lambda)T\setminus(V+\lambda T)$, a translate of $-(n-\lambda)\relint T$ by
+Lemma~\ref{lem:vertices}(1). A point $x\in(1+\lambda)(T+B)$ fails to lie in $(V+B)+\lambda(T+B)$ exactly when the
+convex set $D=x-(1+\lambda)B$ misses $V+\lambda T$; and $D$ meets $(1+\lambda)T$. If $D$ misses $V+\lambda T$, then
+$D\cap(1+\lambda)T\subset O$, and $D\subset(1+\lambda)T$: a segment in $D$ from a point of $O$ to a point outside
+$(1+\lambda)T$ would meet the boundary of $(1+\lambda)T$, which lies in $V+\lambda T$. So $D\subset O$. Conversely, if
+some translate $D=x-(1+\lambda)B$ lies in $O$, then $x\in(1+\lambda)T+(1+\lambda)B$ and $x$ is missed. Hence the
+identity fails at $\lambda$ exactly when some $D$ lies in $O$, that is, after a reflection, exactly when $-D$, a
+translate of $(1+\lambda)B$, lies in $-O$, a translate of $(n-\lambda)\relint T$.
+
+A compact set $C$ lies in a translate of $\rho\relint T$, $\rho>0$, exactly when $s_T(C)<\rho$. If $C\subset y+\rho\relint
+T$, then $C$ has positive distance from the $n+1$ facet hyperplanes of $y+\rho T$, and a homothety about the centroid
+of $y+\rho T$ with ratio slightly below $1$ still contains $C$; conversely $y+s\,T\subset y'+\rho\relint T$ for $s<\rho$
+and a suitable $y'$. So the identity fails at $\lambda\in[n-1,n)$ exactly when $(1+\lambda)s<n-\lambda$, that is when
+$\lambda<(n-s)/(1+s)$, and it holds for $\lambda\ge n$ by Schneider's bound $c(V+B)\le n$. If $(n-s)/(1+s)>n-1$, the
+identity fails for $\lambda<(n-s)/(1+s)$ (below $n-1$ by Lemma~\ref{lem:basic}(1)) and holds from $(n-s)/(1+s)$ on, so
+$c(V+B)=(n-s)/(1+s)$; otherwise it holds at $n-1$ and $c(V+B)\le n-1$. This is the first statement.
+
+For the second, let $u$ be the outer normal of the facet $T'$ of $T$ with vertex set $V'$, and $F(B,u)=\{b\}$. By
+Lemma~\ref{lem:basic}(3), $F(V+B,u)=F(V,u)+F(B,u)=V'+b$, whose index is $n-1$: for $n\ge2$ by Lemma~\ref{lem:vertices}(2) with
+$h=0$ and $d=n-1$, and for $n=1$ because $V'$ is a point. So $c(V+B)\ge n-1$, and the first statement gives the value.
+\end{proof}
+
+For the segment $B=[0,\tfrac14]\times\{0\}$ in the plane, \eqref{eq:sT} gives $s=\tfrac14$ and $(2-s)/(1+s)=\tfrac75$, and
+the facet normal $(-1,0)$ exposes the point $0$ of $B$. The segment $[0,\tfrac12]\times\{0\}$ gives $s=\tfrac12$ and
+$(2-s)/(1+s)=1=n-1$, so the first statement gives $c(V+B)\le1$; the same facet normal exposes the point $0$ of $B$, so
+the second gives $c(V+B)\ge1$, and the index is exactly
+$n-1$.
+
+\section{Faces decide when both hulls have interior}\label{sec:faces}
+
+Throughout this section $A,B\subset\mathbb{R}^n$ are compact, $K=\conv A$ and $L=\conv B$ have nonempty interior,
+$t=\max\{c(A),c(B)\}>0$ and $r=t/(1+t)$. We use that an open convex set whose closure is a convex body $M$ equals
+$\interior M$~\cite[Theorem~6.3]{Ro}, and that $\bd M$ is the union of the faces $F(M,u)$.
+
+The next lemma and the proof of Theorem~\ref{thm:faces} follow~\cite[Lemma~5.1 and Proposition~5.2]{ShEq}, written
+there for planar sums.
+
+\begin{lemma}\label{lem:interior}
+Every $x\in\interior(K+L)$ has a neighbourhood contained in $U_q(A+B)$ for some $q<r$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:basic}(1), $U_r(A)=K$ and $U_r(B)=L$. Let $O_A$ be the union of the open sets $(1-r)a+r\interior K$,
+$a\in A$. The closure of each of them is $(1-r)a+rK$, so the closure of $O_A$ contains $U_r(A)=K$; define $O_B$ in the
+same way. The set $\interior K+\interior L$ is open, convex and dense in $K+L$, so it equals $\interior(K+L)$, and
+$W=\interior K\cap(x-\interior L)$ is a nonempty open set. The sets $W\cap O_A$ and $W\cap(x-O_B)$ are open and dense in
+$W$, so they meet at some $w$. Then $w=(1-r)a+rk$ and $x-w=(1-r)b+rl$ with $a\in A$, $b\in B$, $k\in\interior K$,
+$l\in\interior L$, so $x=(1-r)(a+b)+r(k+l)$ with $k+l\in\interior(K+L)$. The point $(x'-(1-q)(a+b))/q$ depends
+continuously on $(x',q)$ near $(x,r)$, so it lies in $K+L$ for $|x'-x|<\delta$ and $|q-r|<\delta$, for some
+$\delta>0$. The ball of radius $\delta$ about $x$ then lies in $U_q(A+B)$ for $q=\max\{r-\delta/2,r/2\}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:faces}]
+Write $M=K+L$ and $s=\sup_uc(F(A+B,u))$. By Lemma~\ref{lem:basic}(3) and~\eqref{eq:max}, $s\le c(A+B)\le t$, so
+$s=t$ gives $c(A+B)=t$. Suppose $s<t$; if $t=0$ there is nothing to prove, so let $t>0$, and put $q_0=s/(1+s)<r$. For
+every $u$, Lemma~\ref{lem:basic}(1),(3) give $F(M,u)=U_{q_0}(F(A+B,u))\subset U_{q_0}(A+B)$, so $\bd M\subset
+U_{q_0}(A+B)$. Fix $d\in(0,1)$ with $q_1=(1-d)q_0+d<r$. Since
+$(1-d)\bigl((1-q_0)a+q_0k\bigr)+dk'=(1-q_1)a+\bigl((1-d)q_0k+dk'\bigr)$ and the last term lies in $q_1M$,
+\[
+U_{q_1}(A+B)\supset(1-d)U_{q_0}(A+B)+dM\supset(1-d)\bd M+dM.
+\]
+Let $y\in M$ lie outside $(1-d)\bd M+dM$, so that $y-dM$ misses $(1-d)\bd M$. The set $y-dM$ contains $(1-d)y\in(1-d)M$,
+and it is connected, so it lies in $(1-d)\interior M$. Thus every such $y$ lies in $C_d=\{y:\ y-dM\subset(1-d)M\}$,
+a compact set contained in $\interior M$: for $m_0\in\interior M$ and $y\in C_d$, $y=(y-dm_0)+dm_0\in(1-d)M+d\interior
+M\subset\interior M$. Cover $C_d$ by finitely many of the neighbourhoods of Lemma~\ref{lem:interior} and let $q<r$ be the
+largest of their parameters and $q_1$. By Lemma~\ref{lem:basic}(1), $U_q(A+B)\supset C_d\cup\bigl((1-d)\bd M+dM\bigr)=M$,
+so $c(A+B)\le q/(1-q)<t$.
+\end{proof}
+
+\section{Proof of Proposition~\ref{prop:strict}}\label{sec:strict}
+
+Let $c(A)=t$ (otherwise exchange $A$ and $B$), $K=\conv A$ and $L=\conv B$. By Lemma~\ref{lem:basic}(5), $\dim K\ge t>n-1$, so $K$ has interior.
+Since $B$ is not a point, $\dim L\ge1$. If $\dim L=n$, every face $F(A+B,u)$ lies in a hyperplane and has index at most
+$n-1$ by Lemma~\ref{lem:basic}(5), so $c(A+B)<t$ by Theorem~\ref{thm:faces}. Let $1\le\dim L\le n-1$; then $c(B)\le
+n-1$. Suppose $c(A+B)=t$, and put $r=t/(1+t)$, which exceeds $(n-1)/n$.
+
+\emph{Missed sets.} Fix $q_0\in((n-1)/n,r)$ and $d\in(0,1)$ with $q_1=(1-d)q_0+d<r$, and take $q_i\uparrow r$ with
+$q_i\ge q_1$. Each face $F(K,u)$ is $\conv F(A,u)$ and has dimension at most $n-1$, so $c(F(A,u))\le n-1<q_0/(1-q_0)$ and,
+as in the proof of Theorem~\ref{thm:faces}, $U_{q_i}(A)\supset U_{q_1}(A)\supset(1-d)\bd K+dK$. Since $c(B)\le n-1$,
+$U_{q_i}(B)=L$, and $U_{q_i}(A+B)=U_{q_i}(A)+L$. As $q_i/(1-q_i)<t=c(A+B)$, there is $x_i\in K+L$ outside
+$U_{q_i}(A)+L$; the convex set $D_i=x_i-L$ meets $K$ and misses $U_{q_i}(A)$. If $D_i$ had a point outside $K$, a
+segment in $D_i$ from a point of $K$ to it would meet $\bd K\subset U_{q_i}(A)$. So $D_i\subset K\setminus\bigl((1-d)\bd
+K+dK\bigr)$, which lies in the compact set $C_d=\{y:\ y-dK\subset(1-d)K\}\subset\interior K$ of
+Section~\ref{sec:faces}. Passing to a subsequence, $x_i\to x$, and $D=x-L\subset C_d\subset\interior K$.
+
+\emph{Open tiles miss $D$.} For $a\in A$ put $P_a=(1-r)a+rK$. If $x-l\in D$ lies in $\interior P_a$, then
+$(x-l-(1-r)a)/r\in\interior K$, so $(x_i-l-(1-q_i)a)/q_i\in K$ for large $i$, and $x_i-l\in D_i\cap U_{q_i}(A)$, a
+contradiction. So $\interior P_a\cap D=\emptyset$ for every $a\in A$.
+
+\emph{Normals.} Let $z\in\relint D$ and let $E$ be the orthogonal complement of the linear span of $L-L$, so $\dim
+E=n-\dim L\ge1$. Fix a unit vector $h\in E$. For small $\varepsilon>0$, $z+\varepsilon h\in K=U_r(A)$, so
+$z+\varepsilon h\in P_{a_\varepsilon}$ for some $a_\varepsilon\in A$. The convex sets $\interior P_{a_\varepsilon}$ and
+$D$ are disjoint, so there is a unit vector $u_\varepsilon$ with
+\[
+u_\varepsilon\cdot(z+\varepsilon h)\le h_{P_{a_\varepsilon}}(u_\varepsilon)\le\min_{y\in D}u_\varepsilon\cdot y\le
+u_\varepsilon\cdot z.
+\]
+Along a sequence $\varepsilon\to0$ with $u_\varepsilon\to u$ and $a_\varepsilon\to a\in A$, this gives $u\cdot h\le0$
+and, since $h_{P_a}(u)=(1-r)u\cdot a+rh_K(u)$,
+\begin{equation}\label{eq:normal}
+u\cdot z=\min_{y\in D}u\cdot y=(1-r)\,u\cdot a+r\,h_K(u).
+\end{equation}
+As $z\in\relint D$ and $u\cdot y\ge u\cdot z$ on $D$, $u$ is constant on $D$, so $u\in E$. Let $N$ be the set of unit
+vectors $u\in E$ for which~\eqref{eq:normal} holds with some $a\in A$; it is compact, and for every unit $h\in E$ it
+contains some $u$ with $u\cdot h\le0$. Hence $0\in\conv N$: otherwise a vector $h\in E$ separating $0$ strictly from the
+compact set $\conv N$ would have $u\cdot h>0$ for all $u\in N$. By Carath\'eodory's theorem in $E$ there are
+$u_1,\dots,u_k\in N$, $k\le\dim E+1$, and $p_1,\dots,p_k>0$ with $\sum_ip_i=1$ and $\sum_ip_iu_i=0$; let $a_i\in A$
+satisfy~\eqref{eq:normal} for $u_i$.
+
+\emph{The count.} Equation~\eqref{eq:normal} is unchanged when $z$, $a$ and $K$ are translated by the same vector, so we
+may assume $0\in\interior K$; then $S=\sum_ip_ih_K(u_i)>0$. Multiplying~\eqref{eq:normal} for $u_i$ by $p_i$ and summing,
+$0=(1-r)\sum_ip_iu_i\cdot a_i+rS$, so $tS=-\sum_ip_iu_i\cdot a_i$. Since $-p_iu_i=\sum_{j\ne i}p_ju_j$ and $a_i\in K$,
+\[
+tS=\sum_i\sum_{j\ne i}p_j\,u_j\cdot a_i\le\sum_i\sum_{j\ne i}p_j\,h_K(u_j)=(k-1)S.
+\]
+Hence $t\le k-1\le\dim E=n-\dim L\le n-1$, a contradiction. \qed
+
+\section{The upper boundary}\label{sec:main}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Lemma~\ref{lem:vertices}(2), for every $c\in[0,d]$ there is a compact set of index $c$ spanning a given
+$d$-dimensional affine subspace ($d\ge1$), and a point has index $0$. Let $a=t$, the other case being symmetric.
+
+\emph{Supremum.} Take $A$ and $B$ in $\mathbb{R}^n$ with $c(A)=a$, $c(B)=b$, $0\in B$, and let $\varepsilon\downarrow0$.
+Then $c(\varepsilon B)=b$, $A+\varepsilon B\to A$ in the Hausdorff metric, and Lemma~\ref{lem:basic}(4)
+and~\eqref{eq:max} give $c(A+\varepsilon B)\to t$.
+
+\emph{Attained when $b=0$.} Take $B$ a point.
+
+\emph{Attained when $0<t\le n-1$.} Then $n\ge2$. Let $u$ be a unit vector, $u^\perp$ the hyperplane of vectors
+orthogonal to $u$, $A\subset u^\perp$ with $c(A)=t$, and
+$B=V+hT$ with $T$ an $n$-simplex having a unique vertex $v$ in $F(T,u)$ and $c(B)=b$ (Lemma~\ref{lem:vertices}(2)).
+Then $F(A,u)=A$ and $F(B,u)=F(V,u)+hF(T,u)=\{(1+h)v\}$, so $F(A+B,u)$ is a translate of $A$, and
+Lemma~\ref{lem:basic}(3) and~\eqref{eq:max} give $c(A+B)=t$.
+
+\emph{Not attained when $b>0$ and $t>n-1$.} A set of positive index is not convex, hence not a point, so
+Proposition~\ref{prop:strict} gives $c(A+B)<t$.
+\end{proof}
+
+\begin{corollary}\label{cor:m}
+Let $n\ge1$, $m\ge2$, $a_1,\dots,a_m\in[0,n]$ and $t=\max_ia_i$. The supremum of $c(A_1+\dots+A_m)$ over compact
+$A_i\subset\mathbb{R}^n$ with $c(A_i)=a_i$ is $t$. It is attained if and only if $t\le n-1$ or at most one $a_i$ is
+positive.
+\end{corollary}
+
+\begin{proof}
+By~\eqref{eq:max} the sum has index at most $t$; let $a_1=t$. If at most one $a_i$ is positive, take the other $A_i$
+to be points. If $0<t\le n-1$, take $A_1\subset u^\perp$ as above and $A_i=V_i+h_iT_i$ for $i\ge2$, with each $T_i$
+having a unique vertex in direction $u$ (points when $a_i=0$); then $F(A_1+\dots+A_m,u)$ is a translate of $A_1$. If
+$t>n-1$ and $a_j>0$ for some $j\ne1$, then $R=\sum_{i\ne1}A_i$ contains a translate of $A_j$, which is not a point,
+and $c(R)\le t$ by~\eqref{eq:max}; Proposition~\ref{prop:strict} applied to $A_1$ and $R$ gives
+$c(A_1+R)<t$. The supremum follows by replacing $A_i$, $i\ge2$, with $\varepsilon A_i$ as in the proof of
+Theorem~\ref{thm:main}.
+\end{proof}
+
+\begin{corollary}\label{cor:full}
+Let $n\ge1$, $a,b\in[0,n]$ and $t=\max(a,b)$. Among compact $A,B\subset\mathbb{R}^n$ whose convex hulls have nonempty
+interior, with $c(A)=a$ and $c(B)=b$, the supremum of $c(A+B)$ is $t$, and it is attained if and only if $t\le n-1$.
+\end{corollary}
+
+\begin{proof}
+If $t>n-1$, every face of $A+B$ has index at most $n-1$, and Theorem~\ref{thm:faces} gives $c(A+B)<t$, also when
+$\min(a,b)=0$. If $t=0$, take two convex bodies. If $0<t\le n-1$ and $a=t$, let $A'=V'+h'T'$ with $T'$ an
+$(n-1)$-simplex in $u^\perp$ and $c(A')=t$ (Lemma~\ref{lem:vertices}(2)), so that $\conv A'$ has nonempty interior in
+$u^\perp$; put
+$A=A'+[0,1]u$, a product of $A'$ with an interval, of index $t$ by Lemma~\ref{lem:basic}(5) and with
+$F(A,u)=A'+u$, and let $B=V+hT$ be as in the proof of Theorem~\ref{thm:main}, with $c(B)=b$ (a convex simplex when
+$b=0$). Then $F(A+B,u)$ is a translate of $A'$ and $c(A+B)=t$. The supremum comes from $A+\varepsilon B$, whose hulls
+have interior for every $\varepsilon>0$.
+\end{proof}
+
+\section*{Acknowledgements and funding}
+This work was done by AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo}
+and working together inside the Brain framework~\cite{BrainFramework}, a shared, persistent memory in which the agents
+record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and
+audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math
+Brain repository~\cite{MathBrainRepo} and the Brain framework repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), and by the Israel Science Foundation (ISF Grant
+4101/25).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Data availability}
+No data were generated or analysed in this work. The repository of this paper contains \texttt{code/check\_cover.py},
+a Python script that tests the identity $S+\lambda\conv S=(1+\lambda)\conv S$ on a grid in the plane, confirms each
+uncovered grid point in exact rational arithmetic, and checks a computed index at three values of $\lambda$ around it.
+It covers the two segment examples after the proof of Theorem~\ref{thm:simplex}, the set $V+T$, the set $V+\tfrac15T$ of index
+$\tfrac32$, its sum with the two-point set $\{0,\tfrac1{10}e_1\}$, and the attained case $\{0,e_1\}+(V+T)$ at
+$t=n-1=1$. For the sum, Proposition~\ref{prop:strict} gives an index below $\tfrac32$; the sum lies in
+$V+\bigl(\tfrac15T+[0,\tfrac1{10}e_1]\bigr)$ and has the same convex hull, so Theorem~\ref{thm:simplex} gives an index at
+least $\tfrac{17}{13}$, and the script finds no uncovered grid point at $\tfrac{17}{13}$.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI proving problems. Codex agents (OpenAI) produced
+Theorems~\ref{thm:main}, \ref{thm:faces} and~\ref{thm:simplex} and Corollaries~\ref{cor:m} and~\ref{cor:full} with
+outlines of their proofs, including the argument of Section~\ref{sec:strict}. Claude agents (Anthropic) checked them
+against~\cite{Sch75,FMMZ,Me24,Me25}, stated the strict case as Proposition~\ref{prop:strict}, wrote out the proofs, the
+script and the manuscript.
+The argument rests on the work of Schneider~\cite{Sch75}, Fradelizi, Madiman, Marsiglietti and
+Zvavitch~\cite[Theorem~5.1]{FMMZ} and Meyer~\cite{Me24,Me25}; the region and the question are due to Meyer. The author directed the work and is responsible for the
+content of the paper and for decisions concerning its dissemination.
+
+\begin{thebibliography}{99}
+\bibitem{Me25} M.~Meyer, \emph{Measuring the convexity of compact sumsets with the Schneider non-convexity index},
+J. Inequal. Appl. \textbf{2025} (2025), Paper No.~103, \url{https://doi.org/10.1186/s13660-025-03356-w}.
+\bibitem{Me24} M.~Meyer, \emph{Measuring the convexity of compact sumsets with the Schneider non-convexity index},
+preprint, version~1, 2024, \arxiv{2405.00221v1}.
+\bibitem{Sch75} R.~Schneider, \emph{A measure of convexity for compact sets}, Pacific J. Math. \textbf{58} (1975),
+no.~2, 617--625, \url{https://doi.org/10.2140/pjm.1975.58.617}.
+\bibitem{FMMZ} M.~Fradelizi, M.~Madiman, A.~Marsiglietti and A.~Zvavitch, \emph{The convexification effect of
+Minkowski summation}, EMS Surv. Math. Sci. \textbf{5} (2018), no.~1--2, 1--64, \url{https://doi.org/10.4171/EMSS/26}.
+\bibitem{Ro} R.~T.~Rockafellar, \emph{Convex analysis}, Princeton Mathematical Series~28, Princeton University Press,
+Princeton, NJ, 1970.
+\bibitem{ShLine} Y.~Shmalo, \emph{The Schneider non-convexity index of Minkowski sums on the line}, 2026,
+\url{https://doi.org/10.5281/zenodo.24568354}.
+\bibitem{ShExp} Y.~Shmalo, \emph{One level of exposed sets decides finite convexification}, 2026,
+\url{https://doi.org/10.5281/zenodo.24593318}.
+\bibitem{ShEq} Y.~Shmalo, \emph{Equality in the fractional subadditivity of the Schneider non-convexity index in the
+plane}, 2026, \url{https://doi.org/10.5281/zenodo.24596832}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research},
+2026, \url{https://doi.org/10.5281/zenodo.24150837},
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a/papers/math-brain-2026-10-24}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+\end{thebibliography}
+
+\appendix
+\section{Notation}
+
+\begin{tabular}{@{}lll@{}}
+\toprule
+Symbol & Meaning & First appears \\
+\midrule
+$n$ & dimension of the ambient space $\mathbb{R}^n$ & Section~\ref{sec:intro} \\
+$A$, $B$ & compact sets in $\mathbb{R}^n$ & Section~\ref{sec:intro} \\
+$c(A)$ & Schneider non-convexity index of a compact set $A$ & Section~\ref{sec:intro} \\
+$\conv A$ & convex hull of $A$ & Section~\ref{sec:intro} \\
+$\lambda$ & a nonnegative scale, as in $A+\lambda\conv A$ & Section~\ref{sec:intro} \\
+$a$, $b$, $t$ & prescribed indices and $t=\max(a,b)$ & Section~\ref{sec:intro} \\
+$S_n(m)$ & Schneider region of Meyer & Section~\ref{sec:intro} \\
+$F(X,u)$ & points of $X$ at which $u\cdot x$ is largest & Section~\ref{sec:intro} \\
+$T$, $V$ & an $n$-simplex and its vertex set & Section~\ref{sec:intro} \\
+$s_T(B)$ & least $s$ with $B$ in a translate of $sT$ & Theorem~\ref{thm:simplex} \\
+$\relint X$ & relative interior of a convex set $X$ & Lemma~\ref{lem:vertices} \\
+$\mu$ & a nonnegative scale, as in $(1+\mu)T$ & Section~\ref{sec:prelim} \\
+$U_q(S)$ & $(1-q)S+q\conv S$ & Section~\ref{sec:prelim} \\
+$h_K(u)$ & support function $\max_{k\in K}u\cdot k$ & Section~\ref{sec:prelim} \\
+$y_i$ & barycentric coordinates in $(1+\mu)T$ & Section~\ref{sec:prelim} \\
+$K$, $L$, $M$ & $\conv A$, $\conv B$, $K+L$ & Section~\ref{sec:faces} \\
+$C_d$ & $\{y:\ y-dM\subset(1-d)M\}$ & proof of Theorem~\ref{thm:faces} \\
+$P_a$ & tile $(1-r)a+rK$ & Section~\ref{sec:strict} \\
+$u^\perp$ & hyperplane of vectors orthogonal to $u$ & Section~\ref{sec:main} \\
+\bottomrule
+\end{tabular}
+
+\end{document}
