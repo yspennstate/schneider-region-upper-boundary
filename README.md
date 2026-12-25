@@ -1,5 +1,7 @@
 # The upper boundary of the two-set Schneider region
 
+Zenodo: [doi:10.5281/zenodo.24604851](https://doi.org/10.5281/zenodo.24604851) (all versions).
+
 Yitzchak Shmalo, Einstein Institute of Mathematics, The Hebrew University of Jerusalem.
 
 The Schneider non-convexity index of a Minkowski sum of two compact sets in R^n is at most the larger of their indices.
