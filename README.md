@@ -12,7 +12,7 @@ the sum is smaller than the larger index. When both convex hulls have interior, 
 index exactly when the indices of the faces of the sum come arbitrarily close to it. The note also computes the index of
 the vertex set of a simplex plus a compact convex set above the level n - 1.
 
-- `paper/main.tex`, `paper/main.pdf`: the paper (amsart, compiled with pdflatex).
+- `paper/main.tex`, [`paper/main.pdf`](paper/main.pdf) ([Zenodo version](https://doi.org/10.5281/zenodo.24604852)): the paper (amsart, compiled with pdflatex).
 - `code/check_cover.py`: tests the identity S + t conv S = (1 + t) conv S on a grid in the plane for the examples named
   in the paper's data availability statement, confirming each uncovered grid point in exact rational arithmetic.
   Needs numpy: `python code/check_cover.py`.
